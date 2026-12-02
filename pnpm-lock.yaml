@@ -268,8 +268,8 @@ importers:
         specifier: 4.3.2
         version: 4.3.2
       tty-table:
-        specifier: 7.2.2
-        version: 7.2.2(supports-color@7.2.0)
+        specifier: 7.2.3
+        version: 7.2.3(supports-color@7.2.0)
     devDependencies:
       oxfmt:
         specifier: 0.80.0
@@ -2668,8 +2668,8 @@ packages:
     resolution: {integrity: sha512-aBY19bn/XA+hKOKX0qL7Z0UfdBsbQvc9hn993U8ALUjzxCvDcuZqLoRXjGJrUARWAlwMnsRVD9sw2AFNOYvalA==}
     engines: {node: '>=22'}
 
-  smartwrap@4.0.0:
-    resolution: {integrity: sha512-Eq1C6vg/05wvn7Su/QnNomnCxABogVgm4hxnLz6npBttXqLEZdxojANUXQqM/uMvv5V3O2wxUqcVBHOCBUu/GQ==}
+  smartwrap@4.0.1:
+    resolution: {integrity: sha512-YHAmlrEx3wwBciW+g89jUAEYH+DEfutSc7je9b4O0N0rAQMDWfHUxj7jz5dO2YmOqj/AkI/aP8M3sPHq6z9fmQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -2775,8 +2775,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tty-table@7.2.2:
-    resolution: {integrity: sha512-jaGcjlrEJK9nHgI/bFlCURplH3e/UxjujqaoO8mMPfZ4uIoGqnokzeLPCmSppMt+7xpWgV7Bdmju9tJ4p5551Q==}
+  tty-table@7.2.3:
+    resolution: {integrity: sha512-oW5ct2wd//OjIv1kSfO34fveeec5DjQ8c3AppY5p6Qex/4gN1aXqjprUPnxmMZIch2vMAvt67CRtyi0OfchKCw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -5229,7 +5229,7 @@ snapshots:
       ansi-styles: 6.2.3
       is-fullwidth-code-point: 5.1.0
 
-  smartwrap@4.0.0:
+  smartwrap@4.0.1:
     dependencies:
       breakword: 2.1.0
       strip-ansi: 6.0.1
@@ -5347,13 +5347,13 @@ snapshots:
   tslib@2.9.1:
     optional: true
 
-  tty-table@7.2.2(supports-color@7.2.0):
+  tty-table@7.2.3(supports-color@7.2.0):
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@7.2.0)(zod@4.6.7)
       breakword: 2.1.0
       chalk: 4.1.2
       csv: 6.6.4
-      smartwrap: 4.0.0
+      smartwrap: 4.0.1
       strip-ansi: 6.0.1
       yargs: 17.7.3
       zod: 4.6.7
