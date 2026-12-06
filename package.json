@@ -35,7 +35,7 @@
     "@tryghost/pretty-cli": "3.4.4",
     "@tryghost/string": "0.3.10",
     "@tryghost/zip": "4.1.0",
-    "axios": "1.21.1",
+    "axios": "1.22.0",
     "bluebird": "3.7.2",
     "chalk": "6.0.1",
     "cli-progress": "3.12.0",
