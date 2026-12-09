@@ -173,4 +173,60 @@ describe('update-posts-from-json', function () {
         assert.ok(context.skipped.includes('Post Three'));
         assert.ok(context.skipped.includes('Post Four'));
     });
+
+    test('mergePostsMeta fills fields missing on the post from posts_meta', async function () {
+        const { default: updatePostsFromJson } = await import('../tasks/update-posts-from-json.js');
+        const posts = [
+            { id: 'a', title: 'A' },
+            { id: 'b', feature_image_caption: 'Own caption', meta_title: null },
+            { id: 'c' },
+        ];
+        const meta = [
+            { id: 'm1', post_id: 'a', feature_image_caption: 'Meta A' },
+            { id: 'm2', post_id: 'b', feature_image_caption: 'Meta B', meta_title: 'Meta title B' },
+        ];
+
+        const merged = updatePostsFromJson.mergePostsMeta(posts, meta);
+
+        assert.deepStrictEqual(merged, [
+            { id: 'a', title: 'A', feature_image_caption: 'Meta A' },
+            // Values on the post win; null/missing ones are filled from posts_meta
+            { id: 'b', feature_image_caption: 'Own caption', meta_title: 'Meta title B' },
+            { id: 'c' },
+        ]);
+        // Original post objects are not mutated
+        assert.strictEqual(posts[0].feature_image_caption, undefined);
+    });
+
+    test('mergePostsMeta handles exports without posts_meta', async function () {
+        const { default: updatePostsFromJson } = await import('../tasks/update-posts-from-json.js');
+        const posts = [{ id: 'a' }];
+        assert.deepStrictEqual(updatePostsFromJson.mergePostsMeta(posts, undefined), posts);
+    });
+
+    test('updates feature_image_caption from posts_meta when missing on the post', async function () {
+        const { default: updatePostsFromJson } = await import('../tasks/update-posts-from-json.js');
+        const context = { errors: [] };
+        const runner = updatePostsFromJson.getTaskRunner({
+            ...baseOptions(),
+            fields: ['feature_image_caption'],
+        });
+        await runner.run(context);
+
+        assert.strictEqual(context.errors.length, 0);
+        assert.strictEqual(mockEdit.mock.callCount(), 2);
+        // p1 has no caption on the post → taken from posts_meta
+        assert.strictEqual(
+            editCallFor('p1').arguments[0].feature_image_caption,
+            'Meta caption one',
+        );
+        // p2 has its own caption → that wins over posts_meta
+        assert.strictEqual(
+            editCallFor('p2').arguments[0].feature_image_caption,
+            'Post caption two',
+        );
+        // No caption anywhere → skipped
+        assert.ok(context.skipped.includes('Post Three'));
+        assert.ok(context.skipped.includes('Post Four'));
+    });
 });

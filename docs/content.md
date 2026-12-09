@@ -807,6 +807,8 @@ The JSON file should be in the standard Ghost export format (`{db: [{data: {post
 
 **Available fields:** `title`, `slug`, `html`, `lexical`, `feature_image`, `feature_image_alt`, `feature_image_caption`, `custom_excerpt`, `meta_title`, `meta_description`, `og_title`, `og_description`, `og_image`, `twitter_title`, `twitter_description`, `twitter_image`, `status`, `visibility`, `canonical_url`, `codeinjection_head`, `codeinjection_foot`, `authors`
 
+**Fields stored in `posts_meta`:** Ghost exports keep some fields (such as `feature_image_alt`, `feature_image_caption`, `meta_title`, `meta_description`, and the `og_*` / `twitter_*` fields) in a separate `posts_meta` table. If a field is missing or `null` on the post itself, its value is taken from the post's `posts_meta` row instead.
+
 **Updating authors:** Include `authors` to set each post's author(s) from the export. Authors are resolved through the export's `posts_authors` → `users` join and matched to existing Ghost users **by email**, so the matching users must already exist on the destination site (this command does not create them) and the export must include the `users` and `posts_authors` data. Author order from the export is preserved (first author = primary), and posts that have no authors in the export are left unchanged.
 
 **Available options:**

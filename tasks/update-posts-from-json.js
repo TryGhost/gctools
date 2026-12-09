@@ -30,6 +30,38 @@ const UPDATABLE_FIELDS = [
     { name: 'Authors', value: 'authors' },
 ];
 
+// Ghost exports keep some post fields (feature_image_caption, meta_title, og_*, twitter_*, ...)
+// in a separate posts_meta table. Fill in any field the post itself is missing from its
+// posts_meta row, so those fields can be compared and updated like any other.
+const META_IGNORED_KEYS = new Set(['id', 'post_id']);
+
+const mergePostsMeta = (posts, postsMeta = []) => {
+    let metaByPostId = new Map();
+    postsMeta.forEach((meta) => {
+        if (meta && meta.post_id) {
+            metaByPostId.set(meta.post_id, meta);
+        }
+    });
+
+    return posts.map((post) => {
+        let meta = metaByPostId.get(post.id);
+        if (!meta) {
+            return post;
+        }
+
+        let merged = { ...post };
+        Object.keys(meta).forEach((key) => {
+            if (META_IGNORED_KEYS.has(key)) {
+                return;
+            }
+            if (merged[key] === undefined || merged[key] === null) {
+                merged[key] = meta[key];
+            }
+        });
+        return merged;
+    });
+};
+
 const normalizeValue = (val) => {
     if (val === null || val === undefined || val === '') {
         return null;
@@ -83,7 +115,7 @@ const getFullTaskList = (options) => {
                 try {
                     const jsonFileData = await fs.readJson(options.jsonFile.trim());
                     const json = jsonFileData.data ? jsonFileData : jsonFileData.db[0];
-                    ctx.jsonPosts = json.data.posts;
+                    ctx.jsonPosts = mergePostsMeta(json.data.posts, json.data.posts_meta);
 
                     // Build post-id -> author emails map from users + posts_authors join
                     let usersById = new Map();
@@ -392,5 +424,6 @@ export default {
     initialise,
     getFullTaskList,
     getTaskRunner,
+    mergePostsMeta,
     UPDATABLE_FIELDS,
 };
