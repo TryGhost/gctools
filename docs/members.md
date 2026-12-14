@@ -167,13 +167,29 @@ gctools add-member-comp-from-csv --help
 # Add complimentary subscriptions from a CSV file
 gctools add-member-comp-from-csv <apiURL> <adminAPIKey> <csvPath>
 
+# Preview who would get what, as a table of email, tier and expiry date, without making changes
+gctools add-member-comp-from-csv <apiURL> <adminAPIKey> <csvPath> --dry-run
+
 # Custom delay between API calls
 gctools add-member-comp-from-csv <apiURL> <adminAPIKey> <csvPath> --delayBetweenCalls 200
+
+# Use a specific tier for rows with no tierName column value
+gctools add-member-comp-from-csv <apiURL> <adminAPIKey> <csvPath> --tierName 'Premium'
+
+# Email addresses are in a column called "Subscriber"
+gctools add-member-comp-from-csv <apiURL> <adminAPIKey> <csvPath> --emailColumn 'Subscriber'
 ```
 
-The CSV file must have columns: `email`, `expireAt`, `tierName`
+The CSV file needs:
+
+- An email column. `email`, `Email`, `email_address`, `Email Address`, `member_email` and `subscriber_email` are detected automatically; use `--emailColumn` for anything else.
+- An expiry date, from the `expireAt` column, or failing that the first date found in the `note` column, e.g. `Substack expiry date: 2027-12-02T15:31:31.000Z`. A row with a `note` that contains no date is reported as an error. A row with neither gets a comp with no expiry.
+- Optionally, a tier name, from the `tierName` column, or failing that `--tierName`. With neither, the default tier is used: the site's only active paid tier, or the `default-product` tier if there are several. If that can't be decided, the row is reported as an error.
 
 **Available options:**
+- `--emailColumn` (default: null): Name of the CSV column containing the email address (auto-detected if not set)
+- `--tierName` (default: null): Tier name to use for rows with no `tierName` column value. If not set, the default tier is used
+- `--dry-run` (default: false): Show a table of who would get what, without making any changes. Only reads the CSV, so members and tiers are not checked against the site
 - `--delayBetweenCalls` (default: 100): Delay between API calls in ms
 - `-V --verbose` (default: false): Show verbose output
 
