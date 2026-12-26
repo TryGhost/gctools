@@ -190,8 +190,8 @@ importers:
   .:
     dependencies:
       '@inquirer/confirm':
-        specifier: 8.0.0
-        version: 8.0.0
+        specifier: 8.0.2
+        version: 8.0.2
       '@tryghost/admin-api':
         specifier: 1.14.17
         version: 1.14.17(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
@@ -467,8 +467,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/confirm@8.0.0':
-    resolution: {integrity: sha512-YhG3ihmJnqhUEKfI1cpCEnRoqVwXYS3MECneRQbBZcqqf568lln2RuiHlLyasukOkoMHnWAMP2o1oqFkt2dYAA==}
+  '@inquirer/confirm@8.0.2':
+    resolution: {integrity: sha512-ez96ua+vqCUyyy6sGGxNzzCCqT2FXf9duP4cqzAw6YmLcDIEIamM9QqE97ONmiTwmKR6vY6QTL1GPwuCrZDQZg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
@@ -478,6 +478,15 @@ packages:
 
   '@inquirer/core@14.0.0':
     resolution: {integrity: sha512-bEX+PO/A65rycDAUr63SNejxncGGhEpF8DaVlkGe8xovBlQp+mPYM+P+e+0Y3ikShZ38oP2IadZubmrpkjrOeA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+    peerDependencies:
+      '@types/node': '>=18'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
+  '@inquirer/core@14.0.2':
+    resolution: {integrity: sha512-kli7pNyAtLbFd9Yl8cdQ9BTVzLQQgeDmOHUwaV2NCW+6uUp96QPPrvHtceSxH2STeWdMMT2B4acujIQDXXQYZw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
@@ -2989,12 +2998,23 @@ snapshots:
       '@inquirer/figures': 3.0.0
       '@inquirer/type': 5.1.0
 
-  '@inquirer/confirm@8.0.0':
+  '@inquirer/confirm@8.0.2':
     dependencies:
-      '@inquirer/core': 14.0.0
+      '@inquirer/core': 14.0.2
       '@inquirer/type': 5.1.0
 
   '@inquirer/core@14.0.0':
+    dependencies:
+      '@inquirer/ansi': 3.0.0
+      '@inquirer/figures': 3.0.0
+      '@inquirer/type': 5.1.0
+      cli-width: 4.1.0
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.2
+      mute-stream: 4.0.0
+      signal-exit: 4.1.0
+
+  '@inquirer/core@14.0.2':
     dependencies:
       '@inquirer/ansi': 3.0.0
       '@inquirer/figures': 3.0.0
@@ -3042,7 +3062,7 @@ snapshots:
   '@inquirer/prompts@10.0.0':
     dependencies:
       '@inquirer/checkbox': 7.0.0
-      '@inquirer/confirm': 8.0.0
+      '@inquirer/confirm': 8.0.2
       '@inquirer/editor': 7.0.0
       '@inquirer/expand': 7.0.0
       '@inquirer/input': 7.0.0
