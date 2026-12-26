@@ -232,8 +232,8 @@ importers:
         specifier: 3.12.0
         version: 3.12.0
       file-type:
-        specifier: 22.3.0
-        version: 22.3.0(supports-color@7.2.0)
+        specifier: 22.4.0
+        version: 22.4.0(supports-color@7.2.0)
       fs-extra:
         specifier: 11.4.1
         version: 11.4.1
@@ -2111,10 +2111,6 @@ packages:
     resolution: {integrity: sha512-Oa2M9atig69ZkfwiApY8F2Yy+tzMbazyvqv21R0NsSC8floSOC09BbT1ITWAdoMGQvJ/aZnR1KMwdx9tvHnTNA==}
     engines: {node: '>=4'}
 
-  file-type@22.3.0:
-    resolution: {integrity: sha512-PrPedgnnWl5bWz3JHgar0QSzRvzeyFh7dZ9JpYOgcPZu4KALS9zw4MMa6qXRYyjeBsAlpaWB2boLuG991+0HIQ==}
-    engines: {node: '>=22'}
-
   file-type@22.4.0:
     resolution: {integrity: sha512-4oLhG4uOjHQWnJIR5bIXVws8K123Cxh2+wynhWsUIwUhEbIepfMHKS0huZfJvFplD9Ur0AHVxSzE38dspus9Gg==}
     engines: {node: '>=22'}
@@ -2722,10 +2718,6 @@ packages:
 
   strtok3@10.11.0:
     resolution: {integrity: sha512-ptaGBJqEqycXA16kl4C/uJMfGQS/zfg0mMOmkBUUS4yFf8R5m98aZNkvStLS1EhF/B2bEHFLnxFuZGPo7PRVZQ==}
-    engines: {node: '>=18'}
-
-  strtok3@10.8.0:
-    resolution: {integrity: sha512-e6bW3fD6V01DPmcbLfNtn0cjsiHvTKS/hivgbzqYMfHb/nLes4QQ0H5QBxlkPQayF4xv08AvlSgptGwN86Eemw==}
     engines: {node: '>=18'}
 
   superbytes@2.1.0:
@@ -4074,7 +4066,7 @@ snapshots:
   '@tokenizer/inflate@0.6.1(supports-color@7.2.0)':
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
-      strtok3: 10.8.0
+      strtok3: 10.11.0
       token-types: 6.2.0
     transitivePeerDependencies:
       - supports-color
@@ -4617,15 +4609,6 @@ snapshots:
   figures@2.0.0:
     dependencies:
       escape-string-regexp: 1.0.5
-
-  file-type@22.3.0(supports-color@7.2.0):
-    dependencies:
-      '@tokenizer/inflate': 0.6.1(supports-color@7.2.0)
-      strtok3: 10.8.0
-      token-types: 6.2.0
-      uint8array-extras: 1.6.0
-    transitivePeerDependencies:
-      - supports-color
 
   file-type@22.4.0(supports-color@7.2.0):
     dependencies:
@@ -5309,10 +5292,6 @@ snapshots:
   strtok3@10.11.0:
     dependencies:
       '@tokenizer/token': 1.0.0
-
-  strtok3@10.8.0:
-    dependencies:
-      '@tokenizer/token': 0.3.0
 
   superbytes@2.1.0: {}
 
